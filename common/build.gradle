@@ -4,7 +4,7 @@ plugins {
 
 group = 'com.kmp'
 version = '0.0.1-SNAPSHOT'
-description = 'common-lib'
+description = 'common'
 
 java {
     toolchain {
@@ -17,14 +17,14 @@ repositories {
 }
 
 dependencies {
-    // JPA аннотации
+    // JPA аннотации, чтобы @MappedSuperclass, @Id и т.п. компилились
     implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
 
-    // Lombok - если хочешь аннотациями генерировать геттеры/сеттеры
-    compileOnly 'org.projectlombok:lombok'
-    annotationProcessor 'org.projectlombok:lombok'
+    // Lombok (если BaseEntity или другие классы потом будут использовать @Getter/@Setter)
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
 
-    // чистые junit тесты
+    // юнит-тесты (общий модуль тоже может компилиться с тестами)
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
 }
 

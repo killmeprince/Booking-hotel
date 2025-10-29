@@ -1,0 +1,13 @@
+### создать бронирование
+POST http://localhost:8081/booking
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "startAt": "2025-11-01T12:00:00",
+  "endAt": "2025-11-03T12:00:00",
+  "autoSelect": false
+}
+
+###
+GET http://localhost:8081/booking/1

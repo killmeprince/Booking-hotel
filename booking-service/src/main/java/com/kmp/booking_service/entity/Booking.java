@@ -24,7 +24,7 @@ public class Booking extends BaseEntity {
     private LocalDateTime startAt;
     @Column(nullable = false)
     private LocalDateTime endAt;
-
-    private Status status;
+    @Column(nullable = false)
+    private String status; // "PENDING", "CONFIRMED", "CANCELLED"
 
 }
